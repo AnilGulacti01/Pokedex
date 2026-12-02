@@ -1,51 +1,61 @@
 # Pokedex
 
-A modern Pokémon encyclopedia and collection app built with TypeScript and powered by the PokéAPI.
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![PokéAPI](https://img.shields.io/badge/Pok%C3%A9API-Data%20Source-ffcb05?style=for-the-badge)
 
-![Pokedex Banner](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![Pokedex Banner](https://img.shields.io/badge/PokeAPI-Data%20Source-ffcb05?style=for-the-badge)
-![Pokedex Banner](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)
+Pokémon verilerini [PokéAPI](https://pokeapi.co) üzerinden çeken bir Pokédex uygulaması.
 
-## Overview
+## Durum
 
-This project is a personal Pokémon Pokedex application created to explore Pokémon information using the official PokéAPI. It allows users to search, browse, and discover Pokémon details such as stats, abilities, types, evolution, and more.
+Bu depo şu anda projenin **yapılandırma iskeletini** içeriyor: Vite + React + TypeScript derleme ayarları,
+Tailwind/shadcn teması, Drizzle veritabanı yapılandırması ve Firebase Hosting/Firestore kuralları.
+Uygulama kaynak kodu (`src/`) henüz bu depoda değil; eklenmesi planlanıyor.
 
-The app is built with TypeScript for a cleaner, safer, and more scalable frontend experience.
+## Planlanan özellikler
 
-## Features
+- İsim veya ID ile Pokémon arama
+- Türe göre filtreleme
+- Pokémon detayları: istatistikler, yetenekler, evrim zinciri
+- Nesil (generation) bazlı gezinme
+- Mobil uyumlu arayüz
 
-- Search Pokémon by name or ID
-- Filter by type
-- View Pokémon details
-- Display stats and abilities
-- Browse Pokémon generation data
-- Responsive and clean UI
-- Fast data fetching from PokéAPI
-- Built with modern TypeScript practices
+## Teknolojiler
 
-## Tech Stack
+- **Dil / derleme:** TypeScript, Vite, esbuild
+- **Arayüz:** React, Tailwind CSS, shadcn/ui (Radix primitives), lucide-react
+- **Veri:** PokéAPI (REST), TanStack Query
+- **Sunucu:** Express (TSX ile geliştirme)
+- **Veritabanı:** PostgreSQL + Drizzle ORM
+- **Dağıtım:** Firebase Hosting, Firestore kuralları (`firestore.rules`, `firestore.indexes.json`)
 
-- TypeScript
-- React / Vite (or your framework if applicable)
-- PokéAPI
-- CSS / Tailwind / SCSS (depending on your implementation)
-- REST API integration
+## Kurulum
 
-## Demo
-
-You can run the app locally or deploy it to your preferred hosting platform.
-
-## Getting Started
-
-### Prerequisites
-
-Make sure you have the following installed:
-
-- Node.js (v18 or newer recommended)
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
 ```bash
 git clone https://github.com/AnilGulacti01/Pokedex.git
+cd Pokedex
+npm install
+```
+
+```bash
+npm run dev     # geliştirme sunucusu (tsx server/index.ts)
+npm run build   # üretim derlemesi
+npm start       # derlenmiş sunucuyu çalıştır
+npm run check   # TypeScript tip kontrolü
+```
+
+> `src/` dizini eklenene kadar `dev`/`build` komutları çalışmaz.
+
+## Firebase
+
+```bash
+firebase use --add     # proje seç
+firebase deploy        # hosting + kurallar
+```
+
+Firestore güvenlik kuralları `firestore.rules`, indeksler `firestore.indexes.json` dosyasında.
+
+## Lisans
+
+MIT — bkz. [LICENSE](LICENSE).
